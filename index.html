@@ -57,7 +57,10 @@ if(!API || API.includes('YOUR-WORKER-NAME') || API.includes('YOUR-SUBDOMAIN')){
 const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({history:next})});
 let d={};
 try{d=await r.json()}catch{}
-if(!r.ok) throw new Error('Worker HTTP '+r.status+(d.error?': '+d.error:''));
+if(!r.ok){
+  const extra=(d.upstreamStatus?' ['+d.upstreamStatus+']':'')+(d.details?' - '+d.details:'');
+  throw new Error('Worker HTTP '+r.status+(d.error?': '+d.error:'')+extra);
+}
 if(!d.reply) throw new Error(d.error||'لم يصل رد من Gemini');
 out.textContent=d.reply;history=[...next,{role:'model',text:d.reply}];
 }catch(e){
@@ -73,3 +76,4 @@ q.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)ask(q.value)};
 </script>
 </body>
 </html>
+
