@@ -65,7 +65,7 @@ if(!d.reply) throw new Error(d.error||'لم يصل رد من Gemini');
 out.textContent=d.reply;history=[...next,{role:'model',text:d.reply}];
 }catch(e){
 console.error('Chat request failed:',e);
-out.textContent='ماقدرتش أرد دلوقتي. تأكد من رابط Worker وإعدادات Gemini ثم حاول تاني. لو حالة طارئة اتصل بـ 123.'+(PHONE?' وللاستفسار: '+PHONE:'');
+out.textContent='ماقدرتش أرد دلوقتي. تأكد من رابط Worker وإعدادات Gemini ثم حاول تاني. لو حالة طارئة اتصل بـ 123.'+(PHONE?' وللاستفسار: '01144633250:'');
 }
 finally{busy=false;send.disabled=false;log.scrollTop=log.scrollHeight}
 }
