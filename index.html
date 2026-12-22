@@ -14,6 +14,7 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,Tahoma,sans-serif;display:flex;flex-direction:column;max-width:640px;margin:auto;padding:0 12px}
 header{padding:10px 0;border-bottom:1px solid var(--line)}
 h1{font-size:1.25rem;margin:0}
+header small a{color:var(--mine);text-decoration:none;font-weight:700}
 summary{cursor:pointer;font-size:.9rem}
 textarea,input,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 textarea{width:100%;height:150px}
@@ -32,6 +33,7 @@ button:disabled{opacity:.5}
 <body>
 <header>
 <h1>مساعد المستشفى</h1>
+<small>للاستفسار والحجز: <a href="tel:01144633250">01144633250</a></small>
 </header>
 <main id="log" aria-live="polite"></main>
 <small>للمعلومات العامة فقط، مش بديل عن الدكتور. في الطوارئ اتصل بـ 123. متكتبش بيانات شخصية أو طبية.</small>
@@ -49,7 +51,7 @@ function add(text,mine){const d=document.createElement('div');d.className='m'+(m
 async function ask(text){
 text=text.trim();if(!text||busy)return;
 busy=true;send.disabled=true;q.value='';add(text,true);const out=add('بيكتب...');
-const next=[...history,{role:'user',text}].slice(-10);
+const next=[...history,{role:'user',text}].slice(-6);
 try{
 if(!API || API.includes('YOUR-WORKER-NAME') || API.includes('YOUR-SUBDOMAIN')){
   throw new Error('لم يتم ضبط رابط Worker داخل index.html');
@@ -65,7 +67,7 @@ if(!d.reply) throw new Error(d.error||'لم يصل رد من Gemini');
 out.textContent=d.reply;history=[...next,{role:'model',text:d.reply}];
 }catch(e){
 console.error('Chat request failed:',e);
-out.textContent='ماقدرتش أرد دلوقتي. تأكد من رابط Worker وإعدادات Gemini ثم حاول تاني. لو حالة طارئة اتصل بـ 123.'+(PHONE?' وللاستفسار: '01144633250:'');
+out.textContent='ماقدرتش أرد دلوقتي. تأكد من رابط Worker وإعدادات Gemini ثم حاول تاني. لو حالة طارئة اتصل بـ 123.'+(PHONE?' وللاستفسار: '+PHONE:'');
 }
 finally{busy=false;send.disabled=false;log.scrollTop=log.scrollHeight}
 }
